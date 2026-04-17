@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Marie Malarme" />
+  <meta name="description" content="Moirézify is a little web-based interface that generates customizable visuals with moiré effect. Designed by Marie Malarme © 2026" />
+  <link rel="preload" as="fetch" href="https://octothorp.es/?uri=https://weird-web.studiodev.xyz/2025/transparency" >
+  <link rel="octo:octothorpes" href="weirdweboctober" >
+  <link rel="octo:octothorpes" href="Transparency" >
+  <link rel="stylesheet" type="text/css" href="./style.css">
+  <link rel="stylesheet" type="text/css" href="../../shared.css">
+  <title>Moirézify</title>
+</head>
+<body>
+
+  <header>
+    <div id="settings">
+      <div class="settings-wrapper">
+        <div class="title">General</div>
+
+        <div class="input-wrapper">
+          <label>Background color:</label>
+          <input type="color" name="background">
+        </div>
+
+        <div class="input-wrapper">
+          <label>Lines style:</label>
+          <select id="line-type"></select>
+        </div>
+
+        <div class="input-wrapper">
+          <label>Segments per line:</label>
+          <input type="range" min="10" max="100" name="segments-per-line">
+        </div>
+
+        <div class="input-wrapper">
+          <label>Segments amplitude:</label>
+          <input type="range" min="1" max="200" name="segments-amplitude">
+        </div>
+
+        <div class="input-wrapper">
+          <label>Lines amount:</label>
+          <input type="range" min="50" max="150" name="lines-amount">
+        </div>
+
+        <div class="input-wrapper">
+          <label>Lines width:</label>
+          <input type="range" min="2" max="10" name="stroke-width">
+        </div>
+      </div>
+    </div>
+
+    <div id="settings-buttons">
+      <button id="change-pattern">Change lines pattern</button>
+      <button id="generate-moire">Generate new moiré</button> 
+    </div>
+  </header>
+
+
+  <div id="export-buttons">
+    <button id="render-3d">Render in 3D</button>
+    <button id="download-stl">Download STL file</button>
+    <button id="download">Download PNG image</button>
+    <button id="download-layers">Download SVG layers (x3)</button>
+  </div>
+
+  <div id="canvas-wrapper"></div>
+
+  <script type="module" src="./index.js"></script>
+
+</body>
+</html>
