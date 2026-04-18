@@ -17,6 +17,30 @@ svg.setAttribute('width', window.innerWidth)
 svg.setAttribute('height', window.innerHeight)
 body.append(svg)
 
+const svg_width_input = select('input[name="width"]')
+svg_width_input.value = window.innerWidth
+const svg_width_button = select('button#setting-width')
+svg_width_button.addEventListener('click', () => {
+  const [x, y, width, height] = svg.getAttribute('viewBox').split(' ')
+  if (svg_width_input.value === width) return
+  const new_view_box = `${x} ${y} ${svg_width_input.value} ${height}`
+  svg.setAttribute('viewBox', new_view_box)
+  svg.setAttribute('width', svg_width_input.value)
+  generate_lines()
+})
+
+const svg_height_input = select('input[name="height"]')
+svg_height_input.value = window.innerHeight
+const svg_height_button = select('button#setting-height')
+svg_height_button.addEventListener('click', () => {
+  const [x, y, width, height] = svg.getAttribute('viewBox').split(' ')
+  if (svg_height_input.value === height) return
+  const new_view_box = `${x} ${y} ${width} ${svg_height_input.value}`
+  svg.setAttribute('viewBox', new_view_box)
+  svg.setAttribute('height', svg_height_input.value)
+  generate_lines()
+})
+
 // rectangle at the viewport size to intersect & cut paths
 const rect = document.createElementNS(w3_url, 'rect')
 rect.setAttribute('x', 0)
@@ -64,8 +88,10 @@ const generate_irregular_lines_layer = layer_index => {
     svg.append(g)
   }
 
+  const svg_height = Number(svg.getAttribute('height'))
+
   // repeat paths on Y axis
-  const repeated_paths = repeat_path(path_d, lines_amount, layer_index)
+  const repeated_paths = repeat_path(path_d, lines_amount, svg_height)
   for (const path_d of repeated_paths) {
     const path = document.createElementNS(w3_url, 'path')
     path.setAttribute('d', path_d)
@@ -77,6 +103,8 @@ const generate_irregular_lines_layer = layer_index => {
 }
 
 const generate_lines = () => {
+  const svg_width = Number(svg.getAttribute('width'))
+
   // remove existing lines in layers before redrawing
   for (const g of [...svg.children]) g.replaceChildren()
 
@@ -106,6 +134,7 @@ const generate_lines = () => {
       type: selected_line_type,
       segments: segments_per_line,
       amplitude: segments_amplitude,
+      svg_width,
     })
 
     // generate 3 lines layers
@@ -504,11 +533,9 @@ const set_line_type = type => {
   select_line_type.value = type
 }
 
-set_line_type(line_types[random(1, line_types.length - 1)])
-
 /****** MOIRÉ GENERATION ******/
 // generate random moiré
-const generate_moire = () => {
+const generate_moire = ({ onload = false }) => {
   // set colors
   set_svg_bg_color(get_random_hex_color())
   for (let layer_index = 0; layer_index < 3; layer_index++) {
@@ -520,14 +547,14 @@ const generate_moire = () => {
   }
 
   // set lines
-  set_line_type(line_types[random(0, line_types.length - 1)])
+  set_line_type(line_types[random(onload ? 1 : 0, line_types.length - 1)])
   set_line_segments(random(20, 60))
   set_segments_amplitude(random(20, 80))
   generate_lines()
 }
 
 // init random moire on first load
-generate_moire()
+generate_moire({ onload: true })
 
 // button to generate new lines
 const button_generate_moire = select('button#generate-moire')

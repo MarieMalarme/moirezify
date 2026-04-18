@@ -1,15 +1,17 @@
-import { random } from './toolbox.js'
+import { random, select } from './toolbox.js'
 
-const padding = 500
-const width = window.innerWidth + padding * 2
-const height = window.innerHeight + padding * 2
 const { body } = document
+const padding = 500
 
 export const straight_line = ({ line_index, layer_index }) => {
   const { innerWidth, innerHeight } = window
 
-  const y1_inc = body.style.getPropertyValue(`--y1-inc-${layer_index + 1}`)
-  const y2_inc = body.style.getPropertyValue(`--y2-inc-${layer_index + 1}`)
+  const y1_inc = Number.parseFloat(
+    body.style.getPropertyValue(`--y1-inc-${layer_index + 1}`),
+  )
+  const y2_inc = Number.parseFloat(
+    body.style.getPropertyValue(`--y2-inc-${layer_index + 1}`),
+  )
 
   const y1 = line_index * y1_inc
   const y2 = line_index * y2_inc
@@ -23,8 +25,9 @@ export const straight_line = ({ line_index, layer_index }) => {
   return line_coords
 }
 
-export const irregular_line = ({ type, segments, amplitude }) => {
+export const irregular_line = ({ type, segments, amplitude, svg_width }) => {
   const points = []
+  const width = svg_width + padding * 2
   const segment_width = width / segments
 
   let y = -padding
@@ -60,12 +63,15 @@ export const irregular_line = ({ type, segments, amplitude }) => {
 }
 
 // repeat original path over the viewport
-export const repeat_path = (path_d, repetitions, layer_index) => {
+export const repeat_path = (path_d, repetitions, svg_height, layer_index) => {
   const paths = []
 
   // Match coordinate pairs like "10 20", "10,20", "10.5 20.3", etc.
-  const coords_pair = /(-?\d*\.?\d+)[ ,]+(-?\d*\.?\d+)/g
+  // const coords_pair = /(-?\d*\.?\d+)[ ,]+(-?\d*\.?\d+)/g
+  const coords_pair =
+    /(-?\d*\.?\d+(?:e[-+]?\d+)?)[ ,]+(-?\d*\.?\d+(?:e[-+]?\d+)?)/gi
 
+  const height = svg_height + padding * 2
   const offset_y = height / repetitions
 
   const angle = random(-10, 10)
